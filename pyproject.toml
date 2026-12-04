@@ -1,0 +1,23 @@
+[project]
+name = "classify-screenshots"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "mypy>=2.4.1",
+    "pillow>=13.0.0",
+    "protobuf>=7.36.2",
+    "pyright>=1.1.414",
+    "ruff>=0.17.6",
+    "sentencepiece>=0.2.3",
+    "torch>=2.14.1",
+    "transformers>=5.26.0",
+]
+
+# Windows PyPI wheels of torch are CPU-only; pull the CUDA build from PyTorch's index.
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
